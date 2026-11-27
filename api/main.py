@@ -13,7 +13,8 @@ app.frontend("/", directory="src")
 load_dotenv()
 API_KEY = getenv("API_KEY")
 
-headers = {"Authorization": API_KEY}
+# headers = {"Authorization": API_KEY}
+headers = {"Authorization": f"Bearer {API_KEY}"}
 
 def get_actor_id(actor_name):
     url_actor_name = f"https://api.themoviedb.org/3/search/person?query={actor_name}"
@@ -32,7 +33,7 @@ def get_actors_films_by_id(actor_id):
 
     films_list = list()
     for film in response_films:
-        if film['media_type'] == 'movie': # popularity
+        if film['media_type'] == 'movie':
             films_list.append(film['original_title'])
     return films_list
 

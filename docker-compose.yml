@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    image: first_app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    dns:
+      - 9.9.9.9
+    restart: unless-stopped
