@@ -5,7 +5,8 @@ btn_add = document.querySelector(".btn_add")
 result = document.querySelector(".result")
 
 FEILDS_COUNTER = 2
-const SERVER = "http://127.0.0.1:8000/"
+const SERVER = import.meta.env.VITE_API_URL;
+// const SERVER = "http://127.0.0.1:8000/"
 // const SERVER = "https://combine-the-actors.de2.netrun.io/" - server nertrun
 
 function make_request() {

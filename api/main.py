@@ -21,7 +21,7 @@ app.add_middleware(
 app.frontend("/", directory="src")
 
 load_dotenv()
-API_KEY = getenv("API_KEY")
+API_KEY = getenv("VITE_API_KEY")
 
 # headers = {"Authorization": API_KEY}
 headers = {"Authorization": f"Bearer {API_KEY}"}
