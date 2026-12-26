@@ -8,6 +8,16 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+from fastapi.middleware.cors import CORSMiddleware
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # в продакшене лучше указать конкретный домен фронта
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.frontend("/", directory="src")
 
 load_dotenv()
